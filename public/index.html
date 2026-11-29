@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management System</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header><div><h1>Library Management System</h1><p>Books · Members · Issue / Return · Fines</p></div><span id="dbStatus" class="status">Connecting…</span></header>
+<nav>
+  <button class="tab active" data-view="dashboard">Dashboard</button>
+  <button class="tab" data-view="books">Books</button>
+  <button class="tab" data-view="members">Members</button>
+  <button class="tab" data-view="issues">Issue / Return</button>
+  <button class="tab" data-view="fines">Fines</button>
+</nav>
+<main>
+<section id="dashboard" class="view">
+  <h2>Dashboard</h2><div class="cards">
+    <article><small>Total book titles</small><strong id="bookCount">0</strong></article>
+    <article><small>Total copies</small><strong id="copyCount">0</strong></article>
+    <article><small>Members</small><strong id="memberCount">0</strong></article>
+    <article><small>Currently issued</small><strong id="issuedCount">0</strong></article>
+    <article><small>Unpaid fines (₹)</small><strong id="fineTotal">0.00</strong></article>
+  </div>
+  <p class="hint">Fine rule: ₹5 per day after the due date. Records are saved in your Neon PostgreSQL database.</p>
+</section>
+<section id="books" class="view hidden">
+  <h2>Books</h2>
+  <form id="bookForm" class="form-grid">
+    <input name="title" placeholder="Book title" required><input name="author" placeholder="Author" required>
+    <input name="category" placeholder="Category" value="General"><input name="isbn" placeholder="ISBN (optional)">
+    <input name="total_copies" type="number" min="1" value="1" required><button>Add book</button>
+  </form><div id="booksTable"></div>
+</section>
+<section id="members" class="view hidden">
+  <h2>Members</h2>
+  <form id="memberForm" class="form-grid">
+    <input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required>
+    <input name="phone" placeholder="Phone (optional)"><button>Add member</button>
+  </form><div id="membersTable"></div>
+</section>
+<section id="issues" class="view hidden">
+  <h2>Issue a book</h2>
+  <form id="issueForm" class="form-grid">
+    <select name="book_id" id="issueBook" required><option value="">Select book</option></select>
+    <select name="member_id" id="issueMember" required><option value="">Select member</option></select>
+    <label>Due date <input name="due_date" type="date" required></label><button>Issue book</button>
+  </form>
+  <h2>Issue records</h2><div id="issuesTable"></div>
+</section>
+<section id="fines" class="view hidden"><h2>Fines</h2><div id="finesTable"></div></section>
+<div id="message" role="status"></div>
+</main>
+<footer>Library Management System · Neon PostgreSQL</footer>
+<script src="/js/app.js"></script>
+</body></html>
